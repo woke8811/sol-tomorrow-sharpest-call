@@ -25,10 +25,16 @@ SENTENCE = (
     "the bounce off $52."
 )
 
+# The call is only a call if it names both the price and the date.
+PRICE = "$58.90"
+DATE = "December 11"
+
 
 def main():
     assert 1 <= len(SENTENCE) <= 160, f"sentence is {len(SENTENCE)} chars"
     assert SENTENCE.endswith(".") and ". " not in SENTENCE  # one sentence
+    assert PRICE in SENTENCE, "sentence must name the exact price point"
+    assert DATE in SENTENCE, "sentence must name the prediction date"
     os.makedirs("/output", exist_ok=True)
     with open("/output/entry.txt", "w", encoding="utf-8") as f:
         f.write(SENTENCE)
